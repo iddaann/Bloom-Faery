@@ -307,11 +307,11 @@ export const BrandMarketplacePage: React.FC = () => {
 
             <button
               type="button"
-              onClick={() => setRoute(user ? 'dashboard' : 'login')}
+              onClick={() => setRoute(!user ? 'login' : isAdmin ? 'dashboard' : 'brand')}
               className="hover:opacity-75 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15"
             >
               <LayoutDashboard className="w-3 h-3" />
-              <span>{user ? 'DASHBOARD' : 'LOGIN'}</span>
+              <span>{!user ? 'LOGIN' : isAdmin ? 'ADMIN DASHBOARD' : 'BRAND PROFILE'}</span>
             </button>
 
             <button
