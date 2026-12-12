@@ -26,7 +26,7 @@ export const DashboardShell: React.FC = () => {
   const openAddExpense = () => setTxModal({ open: true, mode: 'expense' });
 
   return (
-    <div className="min-h-screen bg-[#F5F7FB] flex">
+    <div className="dashboard-theme min-h-screen bg-[#FAF7F5] flex">
       <Sidebar
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
