@@ -181,7 +181,7 @@ function mapDbExpense(row: Record<string, unknown>): ExpenseRecord {
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const clock = useRealtimeClock();
 
-  const [route, setRoute] = useState<AppRoute>('welcome');
+  const [route, setRoute] = useState<AppRoute>('brand');
   const [dashboardTab, setDashboardTab] = useState<DashboardTab>('overview');
   const [periodPreset, setPeriodPreset] = useState<PeriodPreset>('today');
   const [selectedDate, setSelectedDate] = useState<string>(clock.todayKey);
