@@ -169,6 +169,7 @@ export const BrandMarketplacePage: React.FC = () => {
     setRoute,
     user,
   } = useAppStore();
+  const isAdmin = user?.role === 'admin';
 
   const [heroIdx, setHeroIdx] = useState(0);
   const [carouselOffset, setCarouselOffset] = useState(0);
@@ -222,6 +223,7 @@ export const BrandMarketplacePage: React.FC = () => {
 
   const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isAdmin) return;
     setCheckingOut(true);
     const res = await checkoutCart(customerName.trim() || 'Pelanggan Store 3D', orderNotes.trim());
     setCheckingOut(false);
@@ -314,13 +316,14 @@ export const BrandMarketplacePage: React.FC = () => {
 
             <button
               type="button"
+              disabled={isAdmin}
               onClick={() => {
                 setCheckoutSuccessCode(null);
                 setCartOpen(true);
               }}
               className="hover:opacity-75 inline-flex items-center gap-1"
             >
-              CART ({cartCount})
+              {isAdmin ? 'ADMIN VIEW' : `CART (${cartCount})`}
             </button>
           </div>
         </div>
@@ -365,7 +368,7 @@ export const BrandMarketplacePage: React.FC = () => {
 
           {/* 3D Bracelet Centerpiece */}
           <div className="relative z-10 h-72 sm:h-[23rem] max-w-2xl mx-auto">
-            {activeHeroProduct && (
+            {activeHeroProduct && !isAdmin && (
               <Bracelet3DCanvas
                 config={{
                   style: activeHeroProduct.style3D,
@@ -527,14 +530,14 @@ export const BrandMarketplacePage: React.FC = () => {
 
                     <button
                       type="button"
-                      disabled={prod.stock <= 0}
+                      disabled={isAdmin || prod.stock <= 0}
                       onClick={() => {
                         addToCart(prod, 1);
                         setCartOpen(true);
                       }}
                       className="w-full py-2 rounded-full bg-white hover:bg-[#B98B93] text-[#4A373A] hover:text-white border border-[#DECBD0] text-[10px] font-bold tracking-[0.16em] uppercase transition disabled:opacity-40"
                     >
-                      {prod.stock > 0 ? 'Add to Cart' : 'Sold Out'}
+                      {isAdmin ? 'ADMIN — VIEW ONLY' : prod.stock > 0 ? 'Add to Cart' : 'Sold Out'}
                     </button>
                   </div>
                 </article>
@@ -1066,6 +1069,7 @@ export const BrandMarketplacePage: React.FC = () => {
         product={inspectProduct}
         onClose={() => setInspectProduct(null)}
         onAddToCart={(p) => {
+          if (isAdmin) return;
           addToCart(p, 1);
           setCartOpen(true);
         }}
