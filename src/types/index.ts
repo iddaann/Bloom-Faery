@@ -7,7 +7,7 @@ export type DashboardTab =
   | 'profit-loss'
   | 'products';
 
-export type BraceletStyle3D = 'beaded' | 'twisted-bangle' | 'charm-chain' | 'braided-silk';
+export type BraceletStyle3D = 'beaded' | 'twisted-bangle' | 'charm-chain' | 'braided-silk' | 'fairy-tide' | 'dottie' | 'rose-blossom';
 export type MetalFinish = 'gold' | 'rose-gold' | 'silver' | 'obsidian-metal';
 export type StoneColor =
   | 'rose-quartz'
