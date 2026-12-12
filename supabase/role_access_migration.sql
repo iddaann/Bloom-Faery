@@ -76,11 +76,11 @@ create policy "Admins insert expenses"
   with check (public.is_admin() and (select auth.uid()) = user_id);
 create policy "Admins update expenses"
   on public.expenses for update to authenticated
-  using (public.is_admin() and (select auth.uid()) = user_id)
-  with check (public.is_admin() and (select auth.uid()) = user_id);
+  using (public.is_admin())
+  with check (public.is_admin());
 create policy "Admins delete expenses"
   on public.expenses for delete to authenticated
-  using (public.is_admin() and (select auth.uid()) = user_id);
+  using (public.is_admin());
 
 -- Promote a trusted account manually (replace the email):
 -- update auth.users
