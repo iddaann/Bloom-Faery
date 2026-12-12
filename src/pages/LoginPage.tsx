@@ -80,7 +80,7 @@ export const LoginPage: React.FC = () => {
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
         >
           <ArrowLeft className="w-4 h-4" />
-          Kembali ke Welcome Page
+          Kembali ke Brand Profile
         </button>
 
         <div className="flex items-center gap-2">
