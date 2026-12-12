@@ -783,10 +783,11 @@ export const BrandMarketplacePage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleAddCustomStudioToCart}
+                disabled={isAdmin}
                 className="w-full py-3 rounded-full bg-[#C89EA4] hover:bg-[#b58990] text-[#1E1517] text-xs font-extrabold tracking-[0.16em] uppercase transition flex items-center justify-center gap-2"
               >
                 <ShoppingBag className="w-4 h-4" />
-                Pesan Desain 3D Ini — Rp 199.000
+                {isAdmin ? 'ADMIN — LIHAT SAJA' : 'Pesan Desain 3D Ini — Rp 199.000'}
               </button>
             </div>
           </div>
