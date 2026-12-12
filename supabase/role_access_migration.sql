@@ -23,11 +23,11 @@ create policy "Admins insert products"
   with check (public.is_admin() and (select auth.uid()) = user_id);
 create policy "Admins update products"
   on public.products for update to authenticated
-  using (public.is_admin() and (select auth.uid()) = user_id)
-  with check (public.is_admin() and (select auth.uid()) = user_id);
+  using (public.is_admin())
+  with check (public.is_admin());
 create policy "Admins delete products"
   on public.products for delete to authenticated
-  using (public.is_admin() and (select auth.uid()) = user_id);
+  using (public.is_admin());
 
 -- Sales ledger is private to admins. Non-admin customers may only submit
 -- storefront orders; they cannot read, edit, or delete the ledger.
@@ -39,17 +39,17 @@ drop policy if exists "Storefront checkout insert sales" on public.sales;
 
 create policy "Admins select sales"
   on public.sales for select to authenticated
-  using (public.is_admin() and (select auth.uid()) = user_id);
+  using (public.is_admin());
 create policy "Admins insert sales"
   on public.sales for insert to authenticated
   with check (public.is_admin() and (select auth.uid()) = user_id);
 create policy "Admins update sales"
   on public.sales for update to authenticated
-  using (public.is_admin() and (select auth.uid()) = user_id)
-  with check (public.is_admin() and (select auth.uid()) = user_id);
+  using (public.is_admin())
+  with check (public.is_admin());
 create policy "Admins delete sales"
   on public.sales for delete to authenticated
-  using (public.is_admin() and (select auth.uid()) = user_id);
+  using (public.is_admin());
 
 create policy "Public storefront checkout"
   on public.sales for insert to anon, authenticated
@@ -70,7 +70,7 @@ drop policy if exists "Owners delete expenses" on public.expenses;
 
 create policy "Admins select expenses"
   on public.expenses for select to authenticated
-  using (public.is_admin() and (select auth.uid()) = user_id);
+  using (public.is_admin());
 create policy "Admins insert expenses"
   on public.expenses for insert to authenticated
   with check (public.is_admin() and (select auth.uid()) = user_id);
