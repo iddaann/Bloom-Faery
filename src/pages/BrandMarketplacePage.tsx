@@ -684,6 +684,9 @@ export const BrandMarketplacePage: React.FC = () => {
                       ['twisted-bangle', 'Twisted Bangle'],
                       ['charm-chain', 'Charm Chain'],
                       ['braided-silk', 'Braided Cord'],
+                      ['fairy-tide', 'Fairy Tide'],
+                      ['dottie', 'Dottie'],
+                      ['rose-blossom', 'Rose Blossom'],
                     ] as Array<[BraceletStyle3D, string]>
                   ).map(([val, label]) => (
                     <button
