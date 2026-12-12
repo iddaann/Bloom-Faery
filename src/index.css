@@ -65,9 +65,9 @@
   background: linear-gradient(135deg, #FAF7F5 0%, #F8F0F1 55%, #F4E9EB 100%);
 }
 .dashboard-theme :is([class~="bg-blue-600"],[class~="bg-indigo-600"],[class~="bg-violet-700"]) { background-color: #B98B93 !important; }
-.dashboard-theme :is([class~="bg-blue-50"],[class~="bg-indigo-50"],[class~="bg-violet-50"]) { background-color: #FAF2F3 !important; }
-.dashboard-theme :is([class~="text-blue-600"],[class~="text-indigo-600"],[class~="text-violet-600"],[class~="text-blue-500"],[class~="text-indigo-500"]) { color: #9B6871 !important; }
-.dashboard-theme :is([class~="border-blue-500"],[class~="border-blue-600"],[class~="border-indigo-500"],[class~="border-indigo-200"]) { border-color: #DFC4C8 !important; }
+.dashboard-theme :is([class*="bg-blue-"],[class*="bg-indigo-"],[class*="bg-violet-"]) { background-color: #FAF2F3 !important; }
+.dashboard-theme :is([class*="text-blue-"],[class*="text-indigo-"],[class*="text-violet-"]) { color: #9B6871 !important; }
+.dashboard-theme :is([class*="border-blue-"],[class*="border-indigo-"],[class*="border-violet-"]) { border-color: #DFC4C8 !important; }
 .dashboard-theme :is([class~="hover:bg-blue-700"],[class~="hover:bg-indigo-700"]):hover { background-color: #9B6871 !important; }
 .dashboard-theme :is([class~="focus:ring-blue-500"],[class~="focus:ring-indigo-500"]):focus { --tw-ring-color: rgb(185 139 147 / 0.28) !important; }
 .dashboard-theme :is([class~="bg-gradient-to-br"],[class~="bg-gradient-to-r"]) { --tw-gradient-from: #B98B93 var(--tw-gradient-from-position) !important; --tw-gradient-via: #A8757E var(--tw-gradient-via-position) !important; --tw-gradient-to: #8E5B64 var(--tw-gradient-to-position) !important; }
