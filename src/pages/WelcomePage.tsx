@@ -94,11 +94,11 @@ export const WelcomePage: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => setRoute(user ? 'dashboard' : 'login')}
+            onClick={() => setRoute(!user ? 'login' : user.role === 'admin' ? 'dashboard' : 'brand')}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-md shadow-blue-600/20"
           >
             <Lock className="w-3.5 h-3.5" />
-            {user ? 'Buka Dashboard' : 'Login Seller'}
+            {!user ? 'Login Seller' : user.role === 'admin' ? 'Buka Dashboard' : 'Buka Brand Profile'}
           </button>
         </div>
       </header>
@@ -132,10 +132,10 @@ export const WelcomePage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
-                onClick={() => setRoute(user ? 'dashboard' : 'login')}
+                onClick={() => setRoute(!user ? 'login' : user.role === 'admin' ? 'dashboard' : 'brand')}
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm font-bold shadow-lg shadow-blue-600/25 transition"
               >
-                {user ? 'Masuk ke Seller Dashboard' : 'Login Seller Dashboard'}
+                {!user ? 'Login Seller Dashboard' : user.role === 'admin' ? 'Masuk ke Seller Dashboard' : 'Lihat Brand Profile'}
                 <ArrowRight className="w-4 h-4" />
               </button>
 
