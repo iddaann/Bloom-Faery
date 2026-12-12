@@ -295,7 +295,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           id: u.id,
           email: u.email ?? '',
           fullName: (u.user_metadata?.full_name as string) || u.email?.split('@')[0] || 'Owner',
-          role: 'Owner • Lunea Studio',
+          role: u.app_metadata?.role === 'admin' ? 'admin' : 'user',
           isPreviewDemo: false,
         });
       }
@@ -309,7 +309,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           id: u.id,
           email: u.email ?? '',
           fullName: (u.user_metadata?.full_name as string) || u.email?.split('@')[0] || 'Owner',
-          role: 'Owner • Lunea Studio',
+          role: data.user.app_metadata?.role === 'admin' ? 'admin' : 'user',
           isPreviewDemo: false,
         });
         syncFromSupabase();
@@ -374,10 +374,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         email: data.user.email ?? email,
         fullName:
           (data.user.user_metadata?.full_name as string) || email.split('@')[0] || 'Owner',
-        role: 'Owner • Lunea Studio',
+        role: data.session.user.app_metadata?.role === 'admin' ? 'admin' : 'user',
         isPreviewDemo: false,
       });
-      setRoute('dashboard');
+      setRoute(data.user.app_metadata?.role === 'admin' ? 'dashboard' : 'brand');
     }
     return { error: null };
   }, []);
@@ -410,7 +410,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         role: 'Owner • Lunea Studio',
         isPreviewDemo: false,
       });
-      setRoute('dashboard');
+      setRoute('brand');
       return { error: null, needsVerification: false };
     },
     []
@@ -421,7 +421,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       id: 'preview-owner',
       email: 'owner@luneastudio.id',
       fullName: displayName,
-      role: 'Store Manager • Lunea',
+      role: 'admin',
       isPreviewDemo: true,
     });
     setRoute('dashboard');
@@ -725,6 +725,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const addToCart = useCallback(
     (product: Product, quantity = 1, custom3D?: Bracelet3DConfig) => {
+      if (user?.role === 'admin') return;
       setCart((prev) => {
         const existing = prev.find((item) => item.product.id === product.id);
         if (existing) {
@@ -737,7 +738,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return [...prev, { product, quantity, custom3D }];
       });
     },
-    []
+    [user]
   );
 
   const updateCartQty = useCallback((productId: string, quantity: number) => {
@@ -758,6 +759,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const checkoutCart = useCallback(
     async (customerName: string, notes: string) => {
+      if (user?.role === 'admin') return { error: 'Akun admin hanya dapat melihat marketplace dan tidak dapat membeli produk.' };
       if (cart.length === 0) return { error: 'Keranjang masih kosong.' };
       const mainOrderCode = `#LN${Math.floor(10500 + Math.random() * 89000)}`;
       const today = clock.todayKey;
@@ -835,7 +837,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setCart([]);
       return { error: null, orderCode: mainOrderCode };
     },
-    [cart, clock.todayKey, pushNotification, supabaseConnected]
+    [cart, clock.todayKey, pushNotification, supabaseConnected, user]
   );
 
   const subscribeNewsletter = useCallback(async (email: string) => {
