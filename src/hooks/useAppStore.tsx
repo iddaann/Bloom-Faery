@@ -774,30 +774,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
         if (client && supabaseConnected) {
           const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(item.product.id);
-          const { data, error } = await client
-            .from('sales')
-            .insert({
-              user_id: item.product.userId ?? null,
-              order_code: mainOrderCode,
-              record_date: today,
-              product_id: isUuid ? item.product.id : null,
-              product_name: item.product.name + customLabel,
-              customer_name: customerName || 'Pelanggan Marketplace',
-              quantity: item.quantity,
-              unit_price: item.product.price,
-              unit_cost: item.product.costCogs,
-              total_amount: totalAmount,
-              total_cogs: totalCogs,
-              channel: 'Brand Store 3D',
-              status: 'Diproses',
-              notes,
-            })
-            .select()
-            .single();
-
-          if (!error && data) {
-            setSales((prev) => [mapDbSale(data as Record<string, unknown>), ...prev]);
-          }
+          const { error } = await client.from('sales').insert({
+            user_id: item.product.userId ?? null,
+            order_code: mainOrderCode,
+            record_date: today,
+            product_id: isUuid ? item.product.id : null,
+            product_name: item.product.name + customLabel,
+            customer_name: customerName || 'Pelanggan Marketplace',
+            quantity: item.quantity,
+            unit_price: item.product.price,
+            unit_cost: item.product.costCogs,
+            total_amount: totalAmount,
+            total_cogs: totalCogs,
+            channel: 'Brand Store 3D',
+            status: 'Diproses',
+            notes,
+          });
+          if (error) return { error: error.message };
         } else {
           const created: SaleRecord = {
             id: `sale-mp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
