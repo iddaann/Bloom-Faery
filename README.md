@@ -38,3 +38,13 @@ Web app terintegrasi untuk usaha gelang meliputi:
 3. Jalankan juga `supabase/role_access_migration.sql` untuk mengaktifkan role-based access dan RLS dashboard. Semua akun baru otomatis menjadi `user`; akun `user` hanya dapat mengakses Brand Profile/Marketplace dan mengirim pesanan. Role `admin` hanya dapat ditetapkan oleh pengelola Supabase melalui `auth.users.raw_app_meta_data` (contoh SQL tersedia sebagai komentar di file migrasi). Admin dapat mengakses dashboard dan marketplace dalam mode lihat-saja, tanpa fitur pembelian.
 4. Untuk menjadikan akun sebagai admin, ganti email pada query promosi di bagian bawah `supabase/role_access_migration.sql`, lalu jalankan query tersebut di SQL Editor. Setelah itu logout dan login kembali agar JWT memuat role terbaru.
 5. Salin `.env.example` menjadi `.env.local` dan isi `VITE_SUPABASE_URL` serta `VITE_SUPABASE_ANON_KEY` (atau masukkan langsung melalui tombol **Setup Supabase** di aplikasi).
+
+
+## Koleksi Gelang Bloom Faery
+
+Tiga desain khusus tersedia di katalog dan 3D Studio:
+- **Fairy Tide** — pita/renda dusty pink dengan aksen mutiara.
+- **Dottie** — gelang kain ivory dengan motif polkadot hitam.
+- **Rose Blossom** — gelang dusty pink dengan bunga dan mutiara.
+
+Model dibuat langsung di Three.js agar memakai renderer, rotasi, zoom, dan pencahayaan 3D yang sudah ada. Untuk project Supabase yang sudah berisi katalog, jalankan `supabase/add_bloom_faery_bracelets.sql` satu kali melalui SQL Editor agar tiga produk ikut muncul di katalog cloud.
