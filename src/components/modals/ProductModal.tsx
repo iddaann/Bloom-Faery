@@ -91,6 +91,9 @@ export const ProductModal: React.FC<{ open: boolean; onClose: () => void }> = ({
                 <option value="twisted-bangle">Twisted Bangle</option>
                 <option value="charm-chain">Charm Chain</option>
                 <option value="braided-silk">Braided Cord</option>
+                <option value="fairy-tide">Fairy Tide — Lace & Pearl</option>
+                <option value="dottie">Dottie — Polka Dot</option>
+                <option value="rose-blossom">Rose Blossom — Floral</option>
               </select>
             </div>
             <div>
