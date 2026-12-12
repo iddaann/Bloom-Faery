@@ -235,6 +235,7 @@ export const BrandMarketplacePage: React.FC = () => {
   };
 
   const handleAddCustomStudioToCart = () => {
+    if (isAdmin) return;
     const baseProduct = products[0];
     if (!baseProduct) return;
     const customProd: Product = {
