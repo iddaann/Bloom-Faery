@@ -301,7 +301,7 @@ export const LoginPage: React.FC = () => {
                 className="w-full py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 text-xs font-bold transition flex items-center justify-center gap-2"
               >
                 <Sparkles className="w-4 h-4" />
-                Masuk Langsung via Mode Preview (Simulasi Data Harian)
+                Preview Brand Profile (Tanpa Login)
               </button>
 
               <button
