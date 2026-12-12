@@ -777,7 +777,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           const { data, error } = await client
             .from('sales')
             .insert({
-              user_id: item.product.userId ?? (user && !user.isPreviewDemo ? user.id : null),
+              user_id: item.product.userId ?? null,
               order_code: mainOrderCode,
               record_date: today,
               product_id: isUuid ? item.product.id : null,
