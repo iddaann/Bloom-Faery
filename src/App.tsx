@@ -1,6 +1,5 @@
 import React from 'react';
 import { AppProvider, useAppStore } from './hooks/useAppStore';
-import { WelcomePage } from './pages/WelcomePage';
 import { LoginPage } from './pages/LoginPage';
 import { DashboardShell } from './components/layout/DashboardShell';
 import { BrandMarketplacePage } from './pages/BrandMarketplacePage';
@@ -13,7 +12,7 @@ const AppRouter: React.FC = () => {
   if (route === 'dashboard' && (!user || user.role !== 'admin')) return <BrandMarketplacePage />;
 
   if (route === 'welcome') {
-    return <WelcomePage />;
+    return <BrandMarketplacePage />;
   }
 
   if (route === 'brand') {
