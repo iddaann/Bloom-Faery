@@ -421,10 +421,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       id: 'preview-owner',
       email: 'owner@luneastudio.id',
       fullName: displayName,
-      role: 'admin',
+      role: 'user',
       isPreviewDemo: true,
     });
-    setRoute('dashboard');
+    setRoute('brand');
   }, []);
 
   const signOut = useCallback(async () => {
