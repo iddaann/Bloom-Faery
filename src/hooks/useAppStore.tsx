@@ -374,7 +374,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         email: data.user.email ?? email,
         fullName:
           (data.user.user_metadata?.full_name as string) || email.split('@')[0] || 'Owner',
-        role: data.session.user.app_metadata?.role === 'admin' ? 'admin' : 'user',
+        role: data.user.app_metadata?.role === 'admin' ? 'admin' : 'user',
         isPreviewDemo: false,
       });
       setRoute(data.user.app_metadata?.role === 'admin' ? 'dashboard' : 'brand');
