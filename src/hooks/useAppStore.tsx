@@ -309,7 +309,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           id: u.id,
           email: u.email ?? '',
           fullName: (u.user_metadata?.full_name as string) || u.email?.split('@')[0] || 'Owner',
-          role: data.user.app_metadata?.role === 'admin' ? 'admin' : 'user',
+          role: u.app_metadata?.role === 'admin' ? 'admin' : 'user',
           isPreviewDemo: false,
         });
         syncFromSupabase();
@@ -407,7 +407,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         id: data.session.user.id,
         email,
         fullName: fullName || email.split('@')[0],
-        role: 'Owner • Lunea Studio',
+        role: 'user',
         isPreviewDemo: false,
       });
       setRoute('brand');
