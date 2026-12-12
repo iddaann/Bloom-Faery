@@ -64,8 +64,8 @@
   --brand-border: #E6CFD3;
   background: linear-gradient(135deg, #FAF7F5 0%, #F8F0F1 55%, #F4E9EB 100%);
 }
-.dashboard-theme :is([class~="bg-blue-600"],[class~="bg-indigo-600"],[class~="bg-violet-700"]) { background-color: #B98B93 !important; }
 .dashboard-theme :is([class*="bg-blue-"],[class*="bg-indigo-"],[class*="bg-violet-"]) { background-color: #FAF2F3 !important; }
+.dashboard-theme :is([class~="bg-blue-600"],[class~="bg-indigo-600"],[class~="bg-violet-700"]) { background-color: #B98B93 !important; }
 .dashboard-theme :is([class*="text-blue-"],[class*="text-indigo-"],[class*="text-violet-"]) { color: #9B6871 !important; }
 .dashboard-theme :is([class*="border-blue-"],[class*="border-indigo-"],[class*="border-violet-"]) { border-color: #DFC4C8 !important; }
 .dashboard-theme :is([class~="hover:bg-blue-700"],[class~="hover:bg-indigo-700"]):hover { background-color: #9B6871 !important; }
