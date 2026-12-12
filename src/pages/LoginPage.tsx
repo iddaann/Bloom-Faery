@@ -76,7 +76,7 @@ export const LoginPage: React.FC = () => {
       <div className="max-w-6xl w-full mx-auto px-5 pt-6 pb-3 flex items-center justify-between">
         <button
           type="button"
-          onClick={() => setRoute('welcome')}
+          onClick={() => setRoute('brand')}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
         >
           <ArrowLeft className="w-4 h-4" />
