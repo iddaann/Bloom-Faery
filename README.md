@@ -35,4 +35,6 @@ Web app terintegrasi untuk usaha gelang meliputi:
 
 1. Jalankan `npm install` lalu `npm run dev`.
 2. Buat project gratis di [supabase.com](https://supabase.com), buka **SQL Editor**, lalu jalankan isi file `supabase/schema.sql`.
-3. Salin `.env.example` menjadi `.env.local` dan isi `VITE_SUPABASE_URL` serta `VITE_SUPABASE_ANON_KEY` (atau masukkan langsung melalui tombol **Setup Supabase** di aplikasi).
+3. Jalankan juga `supabase/role_access_migration.sql` untuk mengaktifkan role-based access dan RLS dashboard. Semua akun baru otomatis menjadi `user`; akun `user` hanya dapat mengakses Brand Profile/Marketplace dan mengirim pesanan. Role `admin` hanya dapat ditetapkan oleh pengelola Supabase melalui `auth.users.raw_app_meta_data` (contoh SQL tersedia sebagai komentar di file migrasi). Admin dapat mengakses dashboard dan marketplace dalam mode lihat-saja, tanpa fitur pembelian.
+4. Untuk menjadikan akun sebagai admin, ganti email pada query promosi di bagian bawah `supabase/role_access_migration.sql`, lalu jalankan query tersebut di SQL Editor. Setelah itu logout dan login kembali agar JWT memuat role terbaru.
+5. Salin `.env.example` menjadi `.env.local` dan isi `VITE_SUPABASE_URL` serta `VITE_SUPABASE_ANON_KEY` (atau masukkan langsung melalui tombol **Setup Supabase** di aplikasi).
