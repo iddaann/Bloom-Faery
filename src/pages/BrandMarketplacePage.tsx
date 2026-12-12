@@ -280,10 +280,6 @@ export const BrandMarketplacePage: React.FC = () => {
             <button type="button" onClick={() => scrollToSection('editorial-grid')} className="hover:opacity-75">
               TENTANG
             </button>
-            <button type="button" onClick={() => setRoute('welcome')} className="hover:opacity-75 inline-flex items-center gap-1">
-              <ArrowLeft className="w-3 h-3" />
-              HOME
-            </button>
           </nav>
 
           {/* Center Wordmark */}
