@@ -6,7 +6,11 @@ import { DashboardShell } from './components/layout/DashboardShell';
 import { BrandMarketplacePage } from './pages/BrandMarketplacePage';
 
 const AppRouter: React.FC = () => {
-  const { route, user } = useAppStore();
+  const { route, user, authLoading } = useAppStore();
+
+  if (authLoading) return <div className="min-h-screen grid place-items-center bg-[#FAF7F5] text-[#7A565D] text-sm">Memeriksa sesi dan hak akses...</div>;
+
+  if (route === 'dashboard' && (!user || user.role !== 'admin')) return <BrandMarketplacePage />;
 
   if (route === 'welcome') {
     return <WelcomePage />;
