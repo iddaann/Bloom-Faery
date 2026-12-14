@@ -95,7 +95,7 @@ export const BrandMarketplacePage: React.FC = () => {
     }, { threshold: 0.14, rootMargin: '0px 0px -55px 0px' });
     nodes.forEach(node => observer.observe(node));
     return () => observer.disconnect();
-  }, [filteredProducts.length]);
+  }, [filteredProducts]);
 
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -207,7 +207,7 @@ export const BrandMarketplacePage: React.FC = () => {
           <div className="bf-products-grid">
             {filteredProducts.map((product, index) => (
               <article className="bf-product-card" data-reveal key={product.id} style={{ '--reveal-delay': (index % 4) * 90 + 'ms' } as React.CSSProperties}>
-                <div className="bf-product-visual" onClick={() => setInspectProduct(product)} role="button" tabIndex={0} onKeyDown={e => e.key === 'Enter' && setInspectProduct(product)}>
+                <div className="bf-product-visual" onClick={() => setInspectProduct(product)}>
                   <span className="bf-product-tag">{product.category}</span>
                   <button className="bf-favourite" aria-label="Lihat detail produk" onClick={e => { e.stopPropagation(); setInspectProduct(product); }}><Heart size={17}/></button>
                   <ProductArtwork product={product}/>
