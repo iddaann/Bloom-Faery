@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -171,6 +171,39 @@ export const BrandMarketplacePage: React.FC = () => {
   } = useAppStore();
   const isAdmin = user?.role === 'admin';
 
+  // AOS-style reveal choreography using native IntersectionObserver.
+  // No extra runtime dependency and no impact on Three.js/WebGL canvases.
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const targets = document.querySelectorAll<HTMLElement>(
+      '.brand-marketplace main > section, .brand-marketplace main article, .brand-marketplace main > section > div'
+    );
+
+    targets.forEach((element, index) => {
+      element.dataset.scrollReveal = 'true';
+      element.style.setProperty('--reveal-delay', `${Math.min(index % 6, 5) * 85}ms`);
+    });
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      targets.forEach((element) => element.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -48px 0px' }
+    );
+
+    targets.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
   const [heroIdx, setHeroIdx] = useState(0);
   const [carouselOffset, setCarouselOffset] = useState(0);
   const [categoryFilter, setCategoryFilter] = useState('ALL');
@@ -266,7 +299,7 @@ export const BrandMarketplacePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F5] text-[#2F2527]">
+    <div className="brand-marketplace min-h-screen bg-[#FAF7F5] text-[#2F2527]">
       {/* Top Dusty Rose Bar matching Rhode Reference */}
       <header className="sticky top-0 z-30 bg-[#B98B93] text-white border-b border-white/15">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-3">
@@ -358,7 +391,7 @@ export const BrandMarketplacePage: React.FC = () => {
         <section className="relative rounded-2xl bg-gradient-to-b from-[#FFFFFF] via-[#FBF7F6] to-[#F3E9EA] border border-[#EADCDD] overflow-hidden pt-4 pb-6 px-4 sm:px-8">
           {/* Oversized Rhode-style display typography behind 3D subject */}
           <div className="pointer-events-none select-none text-center leading-none -mb-14 sm:-mb-24 pt-2">
-            <span className="block text-[23vw] sm:text-[10.5rem] lg:text-[13.5rem] font-extrabold tracking-[-0.06em] text-[#C4969E]/85 lowercase leading-[0.82]">
+            <span className="font-editorial block text-[23vw] sm:text-[10.5rem] lg:text-[13.5rem] font-semibold italic tracking-[-0.055em] text-[#B97989]/90 lowercase leading-[0.82]">
               Bloom Faery
             </span>
           </div>
