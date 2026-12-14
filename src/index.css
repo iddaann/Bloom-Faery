@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f5f7fb;
+    color: #0f172a;
+    margin: 0;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@keyframes pulse-live {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+.animate-live-dot {
+  animation: pulse-live 1.8s ease-in-out infinite;
+}
+
+/* Dashboard palette aligned with the Brand Profile blush theme. */
+.dashboard-theme {
+  --brand-accent: #B98B93;
+  --brand-accent-dark: #8E5B64;
+  --brand-soft: #FAF2F3;
+  --brand-border: #E6CFD3;
+  background: linear-gradient(135deg, #FAF7F5 0%, #F8F0F1 55%, #F4E9EB 100%);
+}
+.dashboard-theme :is([class*="bg-blue-"],[class*="bg-indigo-"],[class*="bg-violet-"]) { background-color: #FAF2F3 !important; }
+.dashboard-theme :is([class~="bg-blue-600"],[class~="bg-indigo-600"],[class~="bg-violet-700"]) { background-color: #B98B93 !important; }
+.dashboard-theme :is([class*="text-blue-"],[class*="text-indigo-"],[class*="text-violet-"]) { color: #9B6871 !important; }
+.dashboard-theme :is([class*="border-blue-"],[class*="border-indigo-"],[class*="border-violet-"]) { border-color: #DFC4C8 !important; }
+.dashboard-theme :is([class~="hover:bg-blue-700"],[class~="hover:bg-indigo-700"]):hover { background-color: #9B6871 !important; }
+.dashboard-theme :is([class~="focus:ring-blue-500"],[class~="focus:ring-indigo-500"]):focus { --tw-ring-color: rgb(185 139 147 / 0.28) !important; }
+.dashboard-theme :is([class~="bg-gradient-to-br"],[class~="bg-gradient-to-r"]) { --tw-gradient-from: #B98B93 var(--tw-gradient-from-position) !important; --tw-gradient-via: #A8757E var(--tw-gradient-via-position) !important; --tw-gradient-to: #8E5B64 var(--tw-gradient-to-position) !important; }
+.dashboard-theme :is([class~="shadow-blue-600/20"],[class~="shadow-blue-600/25"],[class~="shadow-indigo-600/20"]) { --tw-shadow-color: rgb(185 139 147 / 0.18) !important; }
+
+
+/* Bloom Faery — romantic editorial storefront */
+.brand-marketplace {
+  --bf-rose: #b97989;
+  --bf-rose-deep: #8f4f63;
+  --bf-blush: #f7e8eb;
+  --bf-cream: #fffaf6;
+  background:
+    radial-gradient(ellipse at 8% 8%, rgb(226 167 183 / 0.24), transparent 34rem),
+    radial-gradient(ellipse at 92% 26%, rgb(197 156 197 / 0.15), transparent 32rem),
+    linear-gradient(180deg, #fff9f6 0%, #fbf1f0 48%, #fffaf7 100%);
+  overflow: clip;
+}
+
+.brand-marketplace header {
+  background: rgb(157 79 105 / 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 30px rgb(91 42 61 / 0.10);
+}
+
+.brand-marketplace main {
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.brand-marketplace main > section:first-child {
+  border: 1px solid rgb(255 255 255 / 0.9);
+  border-radius: clamp(1.4rem, 3vw, 2.5rem);
+  background:
+    radial-gradient(ellipse at 50% 12%, rgb(255 255 255 / 0.96), transparent 58%),
+    linear-gradient(145deg, #f9e8eb 0%, #f3dce3 48%, #ead2df 100%);
+  box-shadow: 0 28px 80px rgb(139 77 101 / 0.13), inset 0 1px 0 #fff;
+}
+
+.brand-marketplace #shop-grid article {
+  border-radius: 1.6rem;
+  background:
+    radial-gradient(circle at 50% 34%, rgb(255 255 255 / 0.95), transparent 54%),
+    linear-gradient(160deg, #fffaf8 0%, #f5e8e9 100%);
+  border-color: #ead4d9;
+  box-shadow: 0 12px 34px rgb(105 64 76 / 0.07);
+  transition: transform 550ms cubic-bezier(.2,.75,.25,1), box-shadow 550ms ease, border-color 350ms ease;
+}
+
+.brand-marketplace #shop-grid article:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 52px rgb(105 64 76 / 0.15);
+  border-color: #c88d9d;
+}
+
+.brand-marketplace #shop-grid article > div:nth-child(2) {
+  min-height: 13rem;
+  border-radius: 1.2rem;
+  background: radial-gradient(circle, #fff 0%, #f7e9ec 68%, transparent 100%);
+}
+
+.brand-marketplace #studio-3d {
+  border-radius: 2rem;
+  box-shadow: 0 28px 70px rgb(61 31 42 / 0.20);
+}
+
+.brand-marketplace #editorial-grid {
+  border-radius: 2rem;
+  box-shadow: 0 22px 60px rgb(122 76 89 / 0.10);
+}
+
+.brand-marketplace footer {
+  border-radius: 1.8rem;
+  background: linear-gradient(120deg, #a75f78 0%, #c8899c 52%, #b77b9a 100%);
+  box-shadow: 0 22px 60px rgb(147 78 105 / 0.18);
+}
+
+.brand-marketplace [data-scroll-reveal="true"] {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0) scale(.985);
+  filter: blur(5px);
+  transition:
+    opacity 850ms cubic-bezier(.2,.7,.2,1),
+    transform 900ms cubic-bezier(.2,.75,.25,1),
+    filter 850ms ease;
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.brand-marketplace [data-scroll-reveal="true"].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+.brand-marketplace #shop-grid article[data-scroll-reveal="true"] {
+  transition-delay: calc(var(--reveal-delay, 0ms) + 80ms);
+}
+
+.brand-marketplace button,
+.brand-marketplace a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.brand-marketplace button:not(:disabled) {
+  transition-timing-function: cubic-bezier(.2,.75,.25,1);
+}
+
+@media (max-width: 640px) {
+  .brand-marketplace main {
+    padding-inline: 1rem;
+  }
+
+  .brand-marketplace main > section:first-child {
+    border-radius: 1.4rem;
+  }
+
+  .brand-marketplace [data-scroll-reveal="true"] {
+    transform: translate3d(0, 22px, 0);
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marketplace *,
+  .brand-marketplace *::before,
+  .brand-marketplace *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .brand-marketplace [data-scroll-reveal="true"] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
