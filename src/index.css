@@ -586,3 +586,50 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
   .bf-store *, .bf-store *::before, .bf-store *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
   .bf-store [data-reveal] { opacity:1; transform:none; filter:none; }
 }
+
+
+/* Flat product artwork replaces all 3D previews in the public storefront */
+.bf-hero-product {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:min(100%,520px);
+}
+.bf-hero-product > svg {
+  width:270px;
+  height:270px;
+  filter:drop-shadow(0 25px 20px rgb(105 47 72 / .2));
+  animation:bf-art-float 6s ease-in-out infinite;
+}
+@keyframes bf-art-float {
+  0%,100% { transform:translateY(0) rotate(-3deg); }
+  50% { transform:translateY(-12px) rotate(3deg); }
+}
+.bf-love-note {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:65px;
+  padding-bottom:110px;
+  text-align:center;
+}
+.bf-love-note h2 {
+  margin:18px 0 12px;
+  color:#792b4e;
+  font-family:var(--bf-serif);
+  font-size:clamp(55px,7vw,82px);
+  font-weight:700;
+  letter-spacing:-.055em;
+  line-height:.88;
+}
+.bf-love-note h2 em { color:#b33d70; }
+.bf-love-note p { max-width:400px; margin:8px auto 16px; color:#886b7b; font-size:12px; line-height:1.9; }
+@media (max-width:620px) {
+  .bf-hero-product { min-height:280px; height:280px; }
+  .bf-hero-product > svg { width:215px; height:215px; }
+  .bf-love-note { padding-top:35px; padding-bottom:75px; }
+  .bf-love-note h2 { font-size:58px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .bf-hero-product > svg { animation:none; }
+}
