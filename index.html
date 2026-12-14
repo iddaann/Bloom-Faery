@@ -3,157 +3,175 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fbf7f3">
-  <meta name="description" content="Bloom Faery - gelang manik buatan tangan yang lembut, personal, dan penuh makna.">
-  <title>Bloom Faery — Gelang Manik Tangan</title>
+  <meta name="theme-color" content="#bc174f">
+  <meta name="description" content="Bloom Faery — gelang manik pastel buatan tangan.">
+  <title>Bloom Faery — Handmade Bracelets</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="announcement">GELANG RAKIT TANGAN · KOLEKSI 01</div>
+  <div class="paint-wash" aria-hidden="true">
+    <span class="paint paint-one"></span>
+    <span class="paint paint-two"></span>
+    <span class="paint paint-three"></span>
+  </div>
 
   <header class="header" id="top">
-    <a class="brand" href="#top" aria-label="Bloom Faery home">Bloom Faery</a>
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">
-      <span></span><span></span>
-      <span class="sr-only">Menu</span>
-    </button>
+    <a class="brand" href="#top">Bloom Faery</a>
     <nav class="nav" id="main-nav" aria-label="Navigasi utama">
-      <a href="#brand">Beranda</a>
       <a href="#collection">Koleksi</a>
-      <a href="#atelier">Personalisasi</a>
-      <a href="#about">Tentang Kami</a>
+      <a href="#story">Cerita</a>
+      <a href="#atelier">Atelier</a>
     </nav>
-    <a class="marketplace-link" href="#marketplace">Marketplace <span aria-hidden="true">↗</span></a>
+    <a class="header-button" href="#shop">Pesan Sekarang <span>↗</span></a>
+    <button class="menu-button" type="button" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
   </header>
 
   <main>
     <section class="hero" id="brand">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">GELANG MANIK BUATAN TANGAN</p>
-        <h1>Bloom<br><em>Faery</em></h1>
-        <p class="hero-description">Gelang manik bernuansa pastel yang bisa kamu personalisasi, dari warna favorit sampai inisial yang punya arti.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#collection">Lihat koleksi <span>→</span></a>
-          <a class="button button-secondary" href="#atelier">Buat gelangmu</a>
+      <div class="hero-copy">
+        <p class="kicker reveal">KOLEKSI GELANG PASTEL · 2026</p>
+        <h1 class="reveal">Warna kecil,<br><em>rasa besar.</em></h1>
+        <p class="hero-text reveal">Gelang manik buatan tangan yang dirangkai satu per satu untuk membawa cerita, warna, dan perasaan favoritmu.</p>
+        <div class="hero-actions reveal">
+          <a class="button button-light" href="#collection">Temukan Gaya <span>→</span></a>
+          <a class="text-link" href="#atelier">Rakit sendiri</a>
         </div>
       </div>
-      <div class="hero-media reveal" style="--delay: .12s">
-        <img src="assets/hero-bracelet.jpg" alt="Gelang mutiara pastel dari koleksi Bloom Faery">
-        <div class="media-caption">
-          <span>01 / KOLEKSI PERTAMA</span>
-          <span>Manik pastel &amp; aksen emas</span>
+
+      <div class="hero-art reveal">
+        <div class="orb orb-main">
+          <img src="assets/hero-bracelet.jpg" alt="Gelang Bloom Faery">
         </div>
+        <div class="floating-card card-pink">
+          <span>LIMITED DROP</span>
+          <strong>01</strong>
+        </div>
+        <div class="floating-card card-quote">Made to carry<br><em>your story</em></div>
+        <div class="petal petal-one"></div>
+        <div class="petal petal-two"></div>
       </div>
     </section>
 
-    <section class="features" aria-label="Keunggulan produk">
-      <article class="feature reveal"><span>01</span><div><h2>Dirangkai dengan tangan</h2><p>Manik dipilih dan disusun satu per satu.</p></div></article>
-      <article class="feature reveal" style="--delay: .08s"><span>02</span><div><h2>Bisa dipersonalisasi</h2><p>Pilih warna, inisial, dan charm favoritmu.</p></div></article>
-      <article class="feature reveal" style="--delay: .16s"><span>03</span><div><h2>Cocok untuk hadiah</h2><p>Untuk sahabat, pasangan, atau diri sendiri.</p></div></article>
+    <section class="ticker" aria-label="Keunggulan">
+      <div class="ticker-track">
+        <span>RANGKAI DENGAN TANGAN</span><b>✦</b>
+        <span>WARNA PILIHANMU</span><b>✦</b>
+        <span>PASTEL &amp; PEARL</span><b>✦</b>
+        <span>RANGKAI DENGAN TANGAN</span><b>✦</b>
+        <span>WARNA PILIHANMU</span><b>✦</b>
+        <span>PASTEL &amp; PEARL</span><b>✦</b>
+      </div>
     </section>
 
     <section class="collection" id="collection">
       <div class="section-heading reveal">
-        <div>
-          <p class="eyebrow">KOLEKSI 01</p>
-          <h2>Temukan gelangmu</h2>
-        </div>
-        <p>Empat gaya, mulai dari manik mutiara yang lembut sampai rangkaian pastel yang ceria.</p>
+        <p class="kicker dark">KOLEKSI FAVORIT</p>
+        <h2>Pilih aura<br><em>yang terasa seperti kamu.</em></h2>
       </div>
 
       <div class="product-grid">
         <article class="product-card reveal">
-          <a class="product-image product-image-a" href="#atelier" aria-label="Lihat Pearl Whisper">
-            <img src="assets/pearl-whisper.jpg" alt="Gelang Pearl Whisper">
-            <span class="product-tag">Lembut</span>
-          </a>
-          <div class="product-info"><div><h3>Pearl Whisper</h3><p>Manik mutiara · charm hati</p></div><a href="#atelier" aria-label="Personalisasi Pearl Whisper">↗</a></div>
+          <div class="product-image">
+            <img src="assets/pearl-whisper.jpg" alt="Pearl Whisper">
+            <span class="badge">01</span>
+          </div>
+          <div class="product-meta">
+            <div><h3>Pearl Whisper</h3><p>Manik lembut · charm hati</p></div>
+            <a href="#shop" aria-label="Pesan Pearl Whisper">↗</a>
+          </div>
         </article>
-        <article class="product-card reveal" style="--delay: .08s">
-          <a class="product-image product-image-b" href="#atelier" aria-label="Lihat Love Letter">
-            <img src="assets/love-letter.jpg" alt="Gelang Love Letter">
-            <span class="product-tag">Favorit</span>
-          </a>
-          <div class="product-info"><div><h3>Love Letter</h3><p>Manik huruf · nuansa pink</p></div><a href="#atelier" aria-label="Personalisasi Love Letter">↗</a></div>
+
+        <article class="product-card product-card-lift reveal">
+          <div class="product-image">
+            <img src="assets/love-letter.jpg" alt="Love Letter">
+            <span class="badge">02</span>
+          </div>
+          <div class="product-meta">
+            <div><h3>Love Letter</h3><p>Huruf · nuansa mawar</p></div>
+            <a href="#shop" aria-label="Pesan Love Letter">↗</a>
+          </div>
         </article>
-        <article class="product-card reveal" style="--delay: .16s">
-          <a class="product-image product-image-c" href="#atelier" aria-label="Lihat Faery Garden">
-            <img src="assets/faery-garden.jpg" alt="Gelang Faery Garden">
-          </a>
-          <div class="product-info"><div><h3>Faery Garden</h3><p>Manik warna-warni · aksen emas</p></div><a href="#atelier" aria-label="Personalisasi Faery Garden">↗</a></div>
+
+        <article class="product-card reveal">
+          <div class="product-image">
+            <img src="assets/faery-garden.jpg" alt="Faery Garden">
+            <span class="badge">03</span>
+          </div>
+          <div class="product-meta">
+            <div><h3>Faery Garden</h3><p>Manik ceria · aksen emas</p></div>
+            <a href="#shop" aria-label="Pesan Faery Garden">↗</a>
+          </div>
         </article>
-        <article class="product-card reveal" style="--delay: .24s">
-          <a class="product-image product-image-d" href="#atelier" aria-label="Lihat Rosy Charm">
-            <img src="assets/rosy-charm.jpg" alt="Gelang Rosy Charm">
-            <span class="product-tag">Baru</span>
-          </a>
-          <div class="product-info"><div><h3>Rosy Charm</h3><p>Manik pink · detail transparan</p></div><a href="#atelier" aria-label="Personalisasi Rosy Charm">↗</a></div>
+
+        <article class="product-card product-card-lift reveal">
+          <div class="product-image">
+            <img src="assets/rosy-charm.jpg" alt="Rosy Charm">
+            <span class="badge">04</span>
+          </div>
+          <div class="product-meta">
+            <div><h3>Rosy Charm</h3><p>Pink · detail transparan</p></div>
+            <a href="#shop" aria-label="Pesan Rosy Charm">↗</a>
+          </div>
         </article>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-image reveal">
+        <img src="assets/love-letter.jpg" alt="Gelang Love Letter">
+        <span class="image-stamp">made<br>for you</span>
+      </div>
+      <div class="story-copy reveal">
+        <p class="kicker">CERITA DI GELANGMU</p>
+        <h2>Lebih dari aksesori.<br><em>Lebih seperti kenangan.</em></h2>
+        <p>Setiap huruf, warna, dan charm dipilih dengan sengaja. Terbuat untuk dirayakan setiap hari—sendiri, bersama sahabat, atau bersama seseorang yang berarti.</p>
+        <a class="button button-dark" href="#atelier">Baca Cara Personal <span>→</span></a>
       </div>
     </section>
 
     <section class="atelier" id="atelier">
-      <div class="atelier-copy reveal">
-        <p class="eyebrow">BLOOM FAERY ATELIER</p>
-        <h2>Gelang versimu sendiri</h2>
-        <p>Mulai dengan warna yang kamu suka. Tambahkan nama, inisial, atau charm kecil yang ingin kamu bawa setiap hari.</p>
-      </div>
-      <div class="atelier-steps reveal" style="--delay: .12s">
-        <div class="atelier-step"><span>01</span><div><h3>Pilih palet</h3><p>Pastel campur, blush pink, atau putih mutiara.</p></div></div>
-        <div class="atelier-step"><span>02</span><div><h3>Tambahkan detail</h3><p>Pilih huruf, inisial, atau charm hati.</p></div></div>
-        <div class="atelier-step"><span>03</span><div><h3>Konfirmasi desain</h3><p>Diskusikan ukuran dan detail sebelum dipesan.</p></div></div>
+      <p class="kicker dark reveal">BLOOM FAERY ATELIER</p>
+      <div class="atelier-layout">
+        <h2 class="reveal">Rangkai<br><em>versimu sendiri.</em></h2>
+        <div class="atelier-steps reveal">
+          <article><span>01</span><div><h3>Pilih palet</h3><p>Blush, lavender, cream, atau warna favoritmu.</p></div></article>
+          <article><span>02</span><div><h3>Tambah makna</h3><p>Inisial, nama, tanggal, atau charm kecil.</p></div></article>
+          <article><span>03</span><div><h3>Konfirmasi</h3><p>Diskusikan ukuran dan desain sebelum dirangkai.</p></div></article>
+        </div>
       </div>
     </section>
 
-    <section class="marketplace" id="marketplace">
-      <div class="section-heading reveal">
-        <div><p class="eyebrow">MARKETPLACE</p><h2>Belanja lewat marketplace</h2></div>
-        <p>Siapkan detail pesanan sebelum checkout.</p>
+    <section class="shop" id="shop">
+      <div class="shop-title reveal">
+        <p class="kicker">DAPATKAN MILIKMU</p>
+        <h2>Siap membuat<br><em>hari lebih manis?</em></h2>
       </div>
-      <div class="platforms reveal">
-        <div><span>PILIHAN PLATFORM</span><p>Tautan toko resmi Bloom Faery belum tersedia.</p></div>
-        <div class="platform-tabs" role="tablist" aria-label="Pilih marketplace">
-          <button class="platform-tab active" type="button" role="tab" aria-selected="true" data-platform="Shopee">Shopee</button>
-          <button class="platform-tab" type="button" role="tab" aria-selected="false" data-platform="Tokopedia">Tokopedia</button>
+      <div class="shop-card reveal">
+        <div class="shop-card-copy">
+          <span>BESTSELLER</span>
+          <h3>Blush Whisper</h3>
+          <p>Pink pearl · heart charm · gold detail</p>
         </div>
-      </div>
-      <div class="order-options reveal" style="--delay: .08s">
-        <a href="#collection"><strong>Gelang koleksi</strong><span>Catat nama model dan ukuran pergelangan.</span><b>01</b></a>
-        <a href="#atelier"><strong>Gelang personalisasi</strong><span>Kirim pilihan warna, tulisan, dan charm lewat chat toko.</span><b>02</b></a>
-      </div>
-    </section>
-
-    <section class="faq" id="faq">
-      <div class="faq-heading reveal">
-        <p class="eyebrow">PANDUAN</p>
-        <h2>Sebelum memesan</h2>
-      </div>
-      <div class="accordion reveal" style="--delay: .08s">
-        <div class="accordion-item">
-          <button type="button" aria-expanded="false"><span>Bagaimana cara menentukan ukuran?</span><b>+</b></button>
-          <div class="accordion-panel"><p>Ukur keliling pergelangan dengan benang, lalu tambahkan 1–1,5 cm agar gelang tetap nyaman dipakai.</p></div>
-        </div>
-        <div class="accordion-item">
-          <button type="button" aria-expanded="false"><span>Bisa pesan dengan nama atau inisial?</span><b>+</b></button>
-          <div class="accordion-panel"><p>Bisa. Siapkan tulisan, warna manik, dan detail charm sebelum berdiskusi dengan kami.</p></div>
-        </div>
-        <div class="accordion-item">
-          <button type="button" aria-expanded="false"><span>Bagaimana cara merawat gelang?</span><b>+</b></button>
-          <div class="accordion-panel"><p>Simpan dan keringkan setelah dipakai. Hindari parfum, air, atau gesekan berlebih.</p></div>
-        </div>
+        <div class="shop-card-image"><img src="assets/hero-bracelet.jpg" alt="Blush Whisper bracelet"></div>
+        <a class="button button-light" href="#atelier">Pesan Sekarang <span>→</span></a>
       </div>
     </section>
   </main>
 
   <footer class="footer" id="about">
-    <div class="footer-main">
-      <div><p class="footer-label">TENTANG KAMI</p><h2>Bloom Faery</h2><p class="footer-description">Studio gelang manik untuk kamu yang suka memakai warna dan menyimpan kenangan lewat detail kecil.</p></div>
-      <nav aria-label="Navigasi footer"><span>JELAJAHI</span><a href="#collection">Koleksi gelang</a><a href="#atelier">Personalisasi</a><a href="#marketplace">Marketplace</a><a href="#faq">Panduan pemesanan</a></nav>
+    <div class="footer-top">
+      <h2>Bloom Faery</h2>
+      <p>Gelang manik buatan tangan untuk warna,<br>cerita, dan kenangan yang ingin dibawa setiap hari.</p>
     </div>
-    <div class="footer-bottom"><span>© Bloom Faery</span><span>Gelang manik buatan tangan</span></div>
+    <div class="footer-bottom">
+      <span>© 2026 Bloom Faery</span>
+      <nav><a href="#collection">Koleksi</a><a href="#atelier">Atelier</a><a href="#top">Kembali ke atas</a></nav>
+    </div>
   </footer>
 
   <script src="script.js"></script>
