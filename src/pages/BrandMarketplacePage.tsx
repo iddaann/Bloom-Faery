@@ -1,14 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  ArrowDown, ArrowRight, CheckCircle2, ChevronDown, Heart, LayoutDashboard,
-  Minus, Plus, RotateCw, Search, ShoppingBag, Sparkles, Star, Trash2, X
+  ArrowRight, CheckCircle2, ChevronDown, Heart, LayoutDashboard,
+  Minus, Plus, Search, ShoppingBag, Sparkles, Star, Trash2, X
 } from 'lucide-react';
 import { useAppStore } from '../hooks/useAppStore';
-import { Bracelet3DCanvas } from '../components/three/Bracelet3DCanvas';
 import { METAL_PALETTE, STONE_PALETTE } from '../components/three/braceletBuilder';
-import { Bracelet3DInspectModal } from '../components/modals/Bracelet3DInspectModal';
 import { formatIDR } from '../lib/formatters';
-import type { Bracelet3DConfig, BraceletStyle3D, CharmType, MetalFinish, Product, StoneColor } from '../types';
+import type { Product } from '../types';
 
 const categories = ['Semua', 'Fairy Collection', 'Beaded Pearl', 'Natural Gemstone', 'Sculpted Metal', 'Charm Chain', 'Braided Cord'];
 
@@ -53,7 +51,6 @@ export const BrandMarketplacePage: React.FC = () => {
   const [query, setQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeHero, setActiveHero] = useState(0);
-  const [inspectProduct, setInspectProduct] = useState<Product | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [customerName, setCustomerName] = useState('');
   const [orderNotes, setOrderNotes] = useState('');
@@ -61,10 +58,6 @@ export const BrandMarketplacePage: React.FC = () => {
   const [orderCode, setOrderCode] = useState<string | null>(null);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterDone, setNewsletterDone] = useState(false);
-  const [studioAutoRotate, setStudioAutoRotate] = useState(true);
-  const [studioConfig, setStudioConfig] = useState<Bracelet3DConfig>({
-    style: 'fairy-tide', metal: 'rose-gold', stone: 'freshwater-pearl', charm: 'heart'
-  });
 
   const featured = useMemo(() => products.filter(p => p.isFeatured).slice(0, 4), [products]);
   const heroProduct = featured[activeHero] ?? products[0];
@@ -106,20 +99,6 @@ export const BrandMarketplacePage: React.FC = () => {
     setCartOpen(true);
   };
 
-  const addCustomDesign = () => {
-    if (isAdmin || !products[0]) return;
-    const custom: Product = {
-      ...products[0],
-      id: 'custom-' + studioConfig.style + '-' + studioConfig.metal + '-' + studioConfig.stone + '-' + studioConfig.charm,
-      name: 'Bloom Custom ' + studioConfig.style.replaceAll('-', ' '),
-      price: 199000, costCogs: 72000, style3D: studioConfig.style,
-      metalFinish: studioConfig.metal, stoneColor: studioConfig.stone, charmType: studioConfig.charm
-    };
-    addToCart(custom, 1, studioConfig);
-    setOrderCode(null);
-    setCartOpen(true);
-  };
-
   const submitCheckout = async (event: React.FormEvent) => {
     event.preventDefault();
     if (isAdmin || !cart.length) return;
@@ -143,14 +122,6 @@ export const BrandMarketplacePage: React.FC = () => {
     }
   };
 
-  const styleOptions: Array<[BraceletStyle3D, string]> = [
-    ['fairy-tide', 'Fairy Tide'], ['dottie', 'Dottie'], ['rose-blossom', 'Rose Blossom'],
-    ['beaded', 'Beaded Gem'], ['twisted-bangle', 'Twisted Bangle'], ['charm-chain', 'Charm Chain'], ['braided-silk', 'Braided Cord']
-  ];
-  const charmOptions: Array<[CharmType, string]> = [
-    ['heart', 'Heart'], ['pearl-drop', 'Pearl Drop'], ['star', 'Star'], ['solitaire', 'Solitaire'], ['none', 'Minimal']
-  ];
-
   return (
     <div className="bf-store min-h-screen text-[#4c2938]">
       <div className="bf-announcement">A LITTLE MAGIC, MADE TO BE WORN <span>✦</span> FREE SHIPPING FOR SELECTED ORDERS</div>
@@ -159,7 +130,7 @@ export const BrandMarketplacePage: React.FC = () => {
           <button className="bf-menu-link" onClick={() => scrollTo('collections')}>SHOP</button>
           <button className="bf-menu-link" onClick={() => scrollTo('our-story')}>OUR STORY</button>
           <button className="bf-wordmark" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>bloom faery<span>✳</span></button>
-          <button className="bf-menu-link bf-studio-link" onClick={() => scrollTo('studio')}>3D STUDIO</button>
+          <button className="bf-menu-link bf-studio-link" onClick={() => scrollTo('our-story')}>OUR STORY</button>
           <div className="bf-nav-actions">
             <button aria-label="Cari produk" onClick={() => { setSearchOpen(v => !v); scrollTo('collections'); }}><Search size={17} /></button>
             <button aria-label="Akun" onClick={() => setRoute(!user ? 'login' : isAdmin ? 'dashboard' : 'brand')}><LayoutDashboard size={17} /></button>
@@ -185,7 +156,7 @@ export const BrandMarketplacePage: React.FC = () => {
             <div className="bf-orbit orbit-one"/><div className="bf-orbit orbit-two"/>
             <div className="bf-hero-sticker">made<br/>with love <Heart size={17} fill="currentColor"/></div>
             <div className="bf-hero-product">
-              {heroProduct && <Bracelet3DCanvas config={{ style: heroProduct.style3D, metal: heroProduct.metalFinish, stone: heroProduct.stoneColor, charm: heroProduct.charmType }} cameraDistance={4.05} autoRotate enableZoom={false}/>}
+              {heroProduct && <ProductArtwork product={heroProduct}/>}
             </div>
             <div className="bf-hero-caption"><span>THE SIGNATURE PIECE</span><strong>{heroProduct?.name ?? 'Bloom Faery'}</strong><b>{formatIDR(heroProduct?.price ?? 0)}</b></div>
             <div className="bf-hero-pager">{featured.map((p, i) => <button key={p.id} aria-label={'Tampilkan ' + p.name} className={i === activeHero ? 'active' : ''} onClick={() => setActiveHero(i)}/>)}</div>
@@ -207,11 +178,10 @@ export const BrandMarketplacePage: React.FC = () => {
           <div className="bf-products-grid">
             {filteredProducts.map((product, index) => (
               <article className="bf-product-card" data-reveal key={product.id} style={{ '--reveal-delay': (index % 4) * 90 + 'ms' } as React.CSSProperties}>
-                <div className="bf-product-visual" onClick={() => setInspectProduct(product)}>
+                <div className="bf-product-visual">
                   <span className="bf-product-tag">{product.category}</span>
-                  <button className="bf-favourite" aria-label="Lihat detail produk" onClick={e => { e.stopPropagation(); setInspectProduct(product); }}><Heart size={17}/></button>
+                  <span className="bf-favourite" aria-hidden="true"><Heart size={17}/></span>
                   <ProductArtwork product={product}/>
-                  <span className="bf-view-3d">VIEW IN 3D <ArrowRight size={12}/></span>
                 </div>
                 <div className="bf-product-info">
                   <div className="bf-rating"><span>★★★★★</span> <small>({product.reviewsCount} reviews)</small></div>
@@ -235,7 +205,7 @@ export const BrandMarketplacePage: React.FC = () => {
             <h2>Not just jewellery.<br/><em>A feeling to keep.</em></h2>
             <p>Bloom Faery percaya bahwa keindahan tidak harus selalu mencolok. Kadang, satu detail kecil cukup untuk membuat hari terasa lebih istimewa.</p>
             <p>Setiap gelang kami dirancang untuk menemani keseharianmu — dari momen sederhana sampai cerita yang ingin kamu kenang.</p>
-            <button className="bf-text-link" onClick={() => scrollTo('studio')}>DISCOVER OUR WORLD <ArrowRight size={15}/></button>
+            <button className="bf-text-link" onClick={() => scrollTo('collections')}>DISCOVER OUR COLLECTION <ArrowRight size={15}/></button>
             <div className="bf-signature">with love, <span>Bloom Faery ♡</span></div>
           </div>
         </section>
@@ -248,29 +218,11 @@ export const BrandMarketplacePage: React.FC = () => {
           </div>
         </section>
 
-        <section id="studio" className="bf-studio wrap">
-          <div className="bf-studio-heading" data-reveal><span className="bf-kicker"><i/> YOUR IDEA, YOUR BRACELET</span><h2>Make it <em>yours.</em></h2><p>Atur model, warna, material, dan charm. Putar gelang untuk melihat detailnya dari berbagai sisi.</p></div>
-          <div className="bf-studio-panel">
-            <div className="bf-studio-preview" data-reveal>
-              <div className="bf-studio-label"><span className="bf-live-dot"/> LIVE 3D PREVIEW</div>
-              <Bracelet3DCanvas config={studioConfig} autoRotate={studioAutoRotate} enableZoom cameraDistance={3.9}/>
-              <button className="bf-rotate-button" onClick={() => setStudioAutoRotate(v => !v)}><RotateCw size={14}/>{studioAutoRotate ? 'AUTO ROTATE ON' : 'MANUAL ROTATION'}</button>
-              <span className="bf-preview-watermark">BLOOM FAERY · CUSTOM STUDIO</span>
-            </div>
-            <div className="bf-studio-controls" data-reveal>
-              <span className="bf-kicker"><i/> CUSTOMISE YOUR PIECE</span>
-              <h3>A little piece<br/>of <em>you.</em></h3>
-              <label>01 — CHOOSE YOUR SILHOUETTE</label>
-              <div className="bf-choice-grid">{styleOptions.map(([value, label]) => <button key={value} className={studioConfig.style === value ? 'selected' : ''} onClick={() => setStudioConfig(v => ({...v, style: value}))}>{label}</button>)}</div>
-              <label>02 — PICK YOUR METAL</label>
-              <div className="bf-swatches">{(Object.keys(METAL_PALETTE) as MetalFinish[]).map(m => <button key={m} title={METAL_PALETTE[m].label} aria-label={METAL_PALETTE[m].label} className={studioConfig.metal === m ? 'selected' : ''} style={{'--swatch': METAL_PALETTE[m].hex} as React.CSSProperties} onClick={() => setStudioConfig(v => ({...v, metal: m}))}/>)}</div>
-              <label>03 — CHOOSE YOUR STONE</label>
-              <div className="bf-swatches">{(Object.keys(STONE_PALETTE) as StoneColor[]).map(s => <button key={s} title={STONE_PALETTE[s].label} aria-label={STONE_PALETTE[s].label} className={studioConfig.stone === s ? 'selected' : ''} style={{'--swatch': STONE_PALETTE[s].hex} as React.CSSProperties} onClick={() => setStudioConfig(v => ({...v, stone: s}))}/>)}</div>
-              <label>04 — ADD A LITTLE CHARM</label>
-              <div className="bf-choice-grid">{charmOptions.map(([value, label]) => <button key={value} className={studioConfig.charm === value ? 'selected' : ''} onClick={() => setStudioConfig(v => ({...v, charm: value}))}>{label}</button>)}</div>
-              <div className="bf-custom-total"><div><small>YOUR CUSTOM DESIGN</small><strong>Rp 199.000</strong></div><button disabled={isAdmin} onClick={addCustomDesign}>ADD YOUR DESIGN <ArrowRight size={15}/></button></div>
-            </div>
-          </div>
+        <section className="bf-love-note wrap" data-reveal>
+          <span className="bf-kicker"><i/> A LITTLE REMINDER</span>
+          <h2>Wear what makes<br/><em>you feel lovely.</em></h2>
+          <p>Gelang pilihanmu, detail yang kamu suka, dan cerita yang hanya milikmu.</p>
+          <button className="bf-button bf-button-dark" onClick={() => scrollTo('collections')}>FIND YOUR PIECE <ArrowRight size={15}/></button>
         </section>
 
         <section className="bf-last-call wrap" data-reveal>
@@ -294,7 +246,6 @@ export const BrandMarketplacePage: React.FC = () => {
         {cart.length > 0 && !orderCode && <form className="bf-checkout" onSubmit={submitCheckout}><label>YOUR NAME<input required value={customerName} onChange={e => setCustomerName(e.target.value)} placeholder="Nama lengkap"/></label><label>NOTE (OPTIONAL)<input value={orderNotes} onChange={e => setOrderNotes(e.target.value)} placeholder="Catatan pesanan"/></label><div className="bf-subtotal"><span>SUBTOTAL</span><strong>{formatIDR(cartTotal)}</strong></div><button disabled={checkingOut || isAdmin}>{checkingOut ? 'PROCESSING...' : 'CONTINUE TO CHECKOUT'} <ArrowRight size={15}/></button></form>}
       </aside></div>}
 
-      <Bracelet3DInspectModal product={inspectProduct} onClose={() => setInspectProduct(null)} onAddToCart={product => addProduct(product)}/>
       <button className="bf-back-top" aria-label="Kembali ke atas" onClick={() => window.scrollTo({top:0,behavior:'smooth'})}><ChevronDown size={17}/></button>
     </div>
   );
