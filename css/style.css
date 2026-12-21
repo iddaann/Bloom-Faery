@@ -1,0 +1,657 @@
+/* ========== 1. Warna & dasar ========== */
+:root {
+  --ink: #3a2630;
+  --rose: #b83259;
+  --pink: #f7949d;
+  --blush: #fbdde1;
+  --sky: #86d5e4;
+  --sun: #f8cf94;
+  --paper: #fffafb;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+body {
+  font:
+    400 15px/1.65 Poppins,
+    sans-serif;
+  color: var(--ink);
+  background: linear-gradient(#f4bcc4, #d9848f);
+  overflow-x: hidden;
+}
+h1,
+h2,
+h3,
+.logo {
+  font-family: "Baloo 2", cursive;
+  line-height: 1;
+  font-weight: 800;
+}
+h2 {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  margin-bottom: 12px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font:
+    500 0.85rem Poppins,
+    sans-serif;
+  cursor: pointer;
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+}
+
+/* ========== 2. Kerangka & navigasi ========== */
+.ghost {
+  font:
+    800 20vw/1 "Baloo 2",
+    cursive;
+  text-align: center;
+  color: #ffffff80;
+  white-space: nowrap;
+  margin-bottom: -7vw;
+  user-select: none;
+}
+.sheet {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto 40px;
+  background: var(--paper);
+  width: 92%;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  position: relative;
+  z-index: 5;
+}
+.logo {
+  font-size: 1.6rem;
+}
+.menu {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+.menu a,
+.chip {
+  display: inline-block;
+  border: 1px solid #9c808a;
+  border-radius: 99px;
+  padding: 5px 16px;
+  font-size: 0.8rem;
+  background: #fff;
+  transition: 0.25s;
+}
+.menu a:hover,
+.menu a.on,
+.chip:hover,
+.chip[aria-pressed="true"] {
+  background: var(--blush);
+  border-color: var(--rose);
+  color: #8f2344;
+}
+.btn {
+  display: inline-block;
+  background: var(--rose);
+  color: #fff;
+  border: 0;
+  border-radius: 99px;
+  padding: 11px 24px;
+  font-weight: 600;
+  transition: transform 0.25s;
+}
+.btn:hover {
+  transform: translateY(-3px);
+}
+#burger {
+  display: none;
+  background: none;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+
+/* ========== 3. Section awal ========== */
+section {
+  padding: 70px 6%;
+  position: relative;
+}
+.hero {
+  min-height: 640px;
+  padding-top: 20px;
+  text-align: center;
+  background: radial-gradient(circle at 15% 90%, #d5f1f6, transparent 45%),
+    linear-gradient(135deg, #fff 30%, var(--blush));
+  overflow: hidden;
+  isolation: isolate;
+}
+h1 {
+  font-size: clamp(4.2rem, 17vw, 12rem);
+  line-height: 0.82;
+  position: relative;
+  z-index: 2;
+}
+h1 span {
+  display: block;
+}
+h1 span + span {
+  color: var(--rose);
+}
+.slot {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: #ffffffb0;
+  border: 2px dashed var(--rose);
+  color: #8f2344;
+  font-size: 0.72rem;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+.slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.model {
+  width: min(340px, 70%);
+  aspect-ratio: 3/4;
+  border-radius: 200px 200px 24px 24px;
+  margin: -22% auto 0;
+  z-index: 2;
+}
+.float {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  z-index: 3;
+  will-change: translate;
+}
+.tag {
+  position: absolute;
+  z-index: 3;
+  background: var(--blush);
+  border-radius: 99px;
+  padding: 7px 18px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: #8f2344;
+  box-shadow: 0 8px 20px #8f234425;
+  will-change: translate;
+}
+.intro {
+  margin-top: 46px;
+  position: relative;
+  z-index: 3;
+}
+.intro p {
+  max-width: 460px;
+  margin: 0 auto 18px;
+}
+
+/* ========== 4. Kartu cerita ========== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+.card {
+  border-radius: 36px;
+  padding: 28px;
+  background: var(--blush);
+  position: relative;
+  overflow: hidden;
+  transition: rotate 0.3s;
+}
+.card:hover {
+  rotate: -1deg;
+}
+.card:nth-child(2) {
+  background: var(--pink);
+}
+.card:nth-child(3) {
+  background: var(--sky);
+}
+.card h3 {
+  font-size: 1.8rem;
+  margin: 18px 0 8px;
+}
+.beads {
+  width: 74px;
+  height: 74px;
+  border: 12px dotted var(--rose);
+  border-radius: 50%;
+}
+.card:nth-child(2) .beads {
+  border-color: #fff;
+}
+.card:nth-child(3) .beads {
+  border-color: var(--ink);
+}
+
+/* ========== 5. Katalog ========== */
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0 26px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.item {
+  background: #fff;
+  border-radius: 28px;
+  padding: 12px;
+  box-shadow: 0 12px 30px #b832591c;
+}
+.item[hidden] {
+  display: none;
+}
+.item .slot {
+  aspect-ratio: 1;
+  border-radius: 20px;
+  background: var(--blush);
+}
+.item h3 {
+  font-size: 1.35rem;
+  margin: 12px 6px 2px;
+}
+.item p {
+  margin: 0 6px 6px;
+  font-size: 0.82rem;
+}
+
+/* ========== 6. Marketplace, tanya jawab, footer ========== */
+.title-pink {
+  color: var(--rose);
+  text-align: center;
+}
+.center {
+  text-align: center;
+}
+.market {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+.shop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 0;
+  border-radius: 28px;
+  padding: 26px 30px;
+  background: var(--blush);
+  font:
+    800 1.6rem "Baloo 2",
+    cursive;
+  transition: 0.3s;
+}
+.shop:hover {
+  transform: scale(1.03);
+}
+.shop small {
+  font:
+    500 0.75rem Poppins,
+    sans-serif;
+}
+.shop:nth-child(2) {
+  background: var(--sun);
+}
+.shop:nth-child(3) {
+  background: var(--sky);
+}
+.shop:nth-child(4) {
+  background: var(--pink);
+}
+#note {
+  min-height: 1.6em;
+  margin-top: 14px;
+  text-align: center;
+  color: #8f2344;
+}
+details {
+  border-bottom: 2px solid var(--blush);
+  padding: 16px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+footer {
+  background: var(--ink);
+  color: #fff;
+  padding: 50px 6%;
+  text-align: center;
+}
+footer .logo {
+  font-size: clamp(3rem, 11vw, 7rem);
+  color: var(--pink);
+}
+
+/* ========== 7. Tampilan HP ========== */
+@media (max-width: 760px) {
+  #burger {
+    display: block;
+  }
+  .menu {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 5%;
+    right: 5%;
+    flex-direction: column;
+    background: #fff;
+    padding: 16px;
+    border-radius: 20px;
+    box-shadow: 0 14px 30px #0002;
+  }
+  .menu.open {
+    display: flex;
+  }
+  nav .btn {
+    display: none;
+  }
+  .cards,
+  .market {
+    grid-template-columns: 1fr;
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .float {
+    width: 64px;
+    height: 64px;
+  }
+  .model {
+    margin-top: -14%;
+  }
+  .hero {
+    min-height: 0;
+  }
+}
+@media (max-width: 440px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .js .r {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ========== 8. Animasi ========== */
+html.lenis {
+  scroll-behavior: auto;
+}
+#bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 5px;
+  width: 100%;
+  background: var(--rose);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 20;
+}
+#pause {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 20;
+  background: #fff;
+  border: 1px solid var(--rose);
+  border-radius: 99px;
+  padding: 8px 14px;
+}
+h1 i {
+  display: inline-block;
+  font-style: normal;
+  animation: pop 0.9s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  transition:
+    translate 0.25s,
+    rotate 0.25s;
+}
+h1 i:hover {
+  translate: 0 -14px;
+  rotate: -8deg;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(80px) rotate(20deg) scale(0.4);
+  }
+}
+.model {
+  animation: rise 1.2s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(120px) scale(0.85);
+  }
+}
+.float,
+.tag {
+  animation: bob 4s ease-in-out infinite alternate;
+}
+.float:nth-of-type(odd),
+.tag:nth-of-type(odd) {
+  animation-delay: -2s;
+}
+@keyframes bob {
+  to {
+    transform: translateY(-22px) rotate(9deg);
+  }
+}
+.beads {
+  animation: spin 9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.marquee {
+  overflow: hidden;
+  background: var(--rose);
+  color: #fff;
+  padding: 14px 0;
+  rotate: -2deg;
+  width: 104%;
+  margin-left: -2%;
+}
+.marquee div {
+  display: flex;
+  width: max-content;
+  animation: run 22s linear infinite;
+  font:
+    800 1.6rem "Baloo 2",
+    cursive;
+  white-space: pre;
+}
+@keyframes run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.paused * {
+  animation-play-state: paused !important;
+}
+.js .r {
+  opacity: 0;
+  transform: translateY(50px);
+  filter: blur(8px);
+  transition:
+    opacity 0.9s,
+    transform 1s cubic-bezier(0.2, 1.3, 0.3, 1),
+    filter 0.8s,
+    rotate 0.3s,
+    scale 0.3s;
+}
+.js .r.l {
+  transform: translateX(-90px) rotate(-6deg);
+}
+.js .r.rt {
+  transform: translateX(90px) rotate(6deg);
+}
+.js .r.z {
+  transform: translateY(60px) scale(0.7);
+}
+.js .r.fl {
+  transform: perspective(800px) rotateX(-70deg);
+}
+.js .r.in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.item .slot img {
+  transition: scale 0.6s;
+}
+.item:hover .slot img {
+  scale: 1.06;
+}
+.shop {
+  position: relative;
+  overflow: hidden;
+}
+.shop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, #fff9 50%, transparent 65%);
+  transform: translateX(-100%);
+  transition: transform 0.7s;
+}
+.shop:hover::after,
+.shop:focus-visible::after {
+  transform: translateX(100%);
+}
+details[open] p {
+  animation: open 0.5s;
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 30;
+  color: var(--rose);
+  font-size: 22px;
+}
+@media (max-width: 760px) {
+  section {
+    padding: 54px 6%;
+  }
+  .tag {
+    font-size: 0.65rem;
+    padding: 5px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .r {
+    opacity: 0;
+    transform: translateY(50px);
+    filter: none;
+    transform: none !important;
+  }
+  #pause,
+  .marquee div {
+    animation: none;
+  }
+  #pause {
+    display: none;
+  }
+}
+
+/* ========== 9. Garis pita & bunga ========== */
+main {
+  position: relative;
+}
+#pita {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+#pita path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  opacity: 0.7;
+}
+h1,
+h2,
+section > p,
+.cards,
+.grid,
+.filters,
+.market,
+details,
+.intro,
+.marquee {
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 760px) {
+  #pita {
+    stroke-width: 7;
+    opacity: 0.6;
+  }
+}
+.bunga {
+  position: absolute;
+  z-index: 0;
+  color: var(--pink);
+  opacity: 0.3;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}

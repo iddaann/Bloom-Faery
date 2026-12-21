@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bloom Faery | Gelang manik</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="bar" aria-hidden="true"></div>
+    <button id="pause" aria-pressed="false">Jeda animasi</button>
+    <div class="ghost" aria-hidden="true">BLOOM</div>
+
+    <div class="sheet">
+      <header>
+        <nav aria-label="Utama">
+          <a class="logo" href="#home">bloom faery</a>
+          <ul class="menu" id="menu">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#cerita">Cerita</a></li>
+            <li><a href="#katalog">Katalog</a></li>
+            <li><a href="#toko">Marketplace</a></li>
+          </ul>
+          <a class="btn" href="#toko">Pesan gelang</a>
+          <button id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+        </nav>
+      </header>
+
+      <main>
+        <svg id="pita" aria-hidden="true">
+          <path pathLength="1" stroke="#f8cf94" />
+          <path pathLength="1" stroke="#f7949d" />
+        </svg>
+        <section class="hero" id="home">
+          <h1 aria-label="Bloom Faery">
+            <span
+              ><i aria-hidden="true" style="animation-delay: 0s">B</i
+              ><i aria-hidden="true" style="animation-delay: 0.08s">L</i
+              ><i aria-hidden="true" style="animation-delay: 0.16s">O</i
+              ><i aria-hidden="true" style="animation-delay: 0.24s">O</i
+              ><i aria-hidden="true" style="animation-delay: 0.32s">M</i></span
+            ><span
+              ><i aria-hidden="true" style="animation-delay: 0.4s">F</i
+              ><i aria-hidden="true" style="animation-delay: 0.48s">A</i
+              ><i aria-hidden="true" style="animation-delay: 0.56s">E</i
+              ><i aria-hidden="true" style="animation-delay: 0.64s">R</i
+              ><i aria-hidden="true" style="animation-delay: 0.72s">Y</i></span
+            >
+          </h1>
+          <!-- <div class="slot model">
+            Foto model memakai gelang<br />gambar/hero.png<img
+              src="gambar/hero.png"
+              alt="Model memakai gelang Bloom Faery"
+            />
+          </div> -->
+          <div class="slot float" style="left: 4%; top: 52%">
+            gambar/float1.png<img src="gambar/float1.png" alt="" />
+          </div>
+          <div class="slot float" style="right: 5%; top: 62%">
+            gambar/float2.png<img src="gambar/float2.png" alt="" />
+          </div>
+          <span class="tag" style="right: 8%; top: 40%; rotate: 8deg">gelang manik</span>
+          <span class="tag" style="left: 8%; top: 40%; rotate: -10deg">bunga & peri</span>
+          <div class="intro r">
+            <p>
+              Halo, kami Bloom Faery. Gelang bernuansa bunga dan peri untuk menemani harimu, dari
+              sekolah sampai jalan sore.
+            </p>
+            <a class="btn" href="#katalog">Lihat katalog</a>
+          </div>
+        </section>
+
+        <div class="marquee" aria-hidden="true"><div id="run"></div></div>
+
+        <section id="cerita">
+          <h2 class="r l">Cerita<br />gelang kami</h2>
+          <div class="cards">
+            <article class="card r l">
+              <div class="beads"></div>
+              <h3>Warna yang mekar</h3>
+              <p>Paduan warna lembut yang terinspirasi dari taman bunga.</p>
+            </article>
+            <article class="card r z" style="transition-delay: 0.12s">
+              <div class="beads"></div>
+              <h3>Sentuhan peri</h3>
+              <p>Detail charm kecil membuat tiap gelang terasa punya cerita.</p>
+            </article>
+            <article class="card r rt" style="transition-delay: 0.24s">
+              <div class="beads"></div>
+              <h3>Teman setiap momen</h3>
+              <p>Dipakai sendiri, ditumpuk, atau dikembarkan dengan sahabat.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="katalog">
+          <h2 class="title-pink r">Katalog</h2>
+          <div class="filters r" role="group" aria-label="Saring katalog">
+            <button class="chip" aria-pressed="true" data-f="all">Semua</button>
+            <button class="chip" aria-pressed="false" data-f="bunga">Bunga</button>
+            <button class="chip" aria-pressed="false" data-f="peri">Peri</button>
+            <button class="chip" aria-pressed="false" data-f="couple">Couple</button>
+          </div>
+          <div class="grid" id="grid"></div>
+        </section>
+
+        <section id="toko">
+          <h2 class="title-pink r">Contact Me</h2>
+          <p class="center">Pilih Untuk Informasi Selanjutnya</p>
+          <div class="market">
+            <button class="shop r l" data-shop="shopee">Shopee <small>Buka toko</small></button>
+            <button class="shop r rt" data-shop="tokopedia">
+              Tokopedia <small>Buka toko</small>
+            </button>
+            <button class="shop r l" data-shop="tiktok">TikTok<small>Buka profil</small></button>
+            <button class="shop r rt" data-shop="instagram">
+              Instagram <small>Kirim pesan</small>
+            </button>
+          </div>
+          <p id="note" role="status"></p>
+        </section>
+
+        <section id="tanya">
+          <h2 class="r">Cari Tau Dulu</h2>
+          <details class="r fl">
+            <summary>Bagaimana cara mengukur pergelangan tangan?</summary>
+            <p>
+              Lilitkan pita atau benang di pergelangan, tandai titik temunya, lalu ukur dengan
+              penggaris.
+            </p>
+          </details>
+          <details class="r fl">
+            <summary>Bagaimana merawat gelang manik?</summary>
+            <p>
+              Lepas saat mandi atau berenang, lap dengan kain kering, dan simpan di wadah tertutup.
+            </p>
+          </details>
+          <details class="r fl">
+            <summary>Bisa pesan warna sendiri?</summary>
+            <p>Tanyakan pilihan warna yang tersedia langsung ke penjual.</p>
+          </details>
+        </section>
+      </main>
+      <footer>
+        <div class="logo r z">bloom faery</div>
+        <p>Sampai jumpa di taman kami.</p>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animasi.js"></script>
+    <script src="js/parallax.js"></script>
+  </body>
+</html>
