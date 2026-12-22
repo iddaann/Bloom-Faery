@@ -10,6 +10,6 @@ const LINKS = {
 // [nama, kategori]. Urutan ke-1 memakai gambar/produk1.jpg, dan seterusnya.
 const PRODUK = [
   ["Strawberry Shortcake", "couple"],
-  ["Strawberry Shortcake", "bunga"],
-  ["Moon Pixie", "peri"],
+  ["Rose Bloom", "bunga"],
+  ["Dottie Bracelet", "polkadot"],
 ];
