@@ -1,7 +1,7 @@
 // PENGATURAN: cukup ubah file ini untuk mengganti tautan dan produk.
 
 const LINKS = {
-  shopee: "",
+  shopee: "https://shopee.co.id/bloomfaery_",
   tokopedia: "",
   tiktok: "https://www.tiktok.com/@bloomfaery25_?is_from_webapp=1&sender_device=pc",
   instagram: "https://www.instagram.com/bloomfaery25_/?utm_source=ig_web_button_share_sheet",
